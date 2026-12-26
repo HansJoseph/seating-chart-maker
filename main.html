@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seating Chart Maker</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js"></script>
+</head>
+    <body>
+        <div id="controls">
+            <h1>The <i>totally</i> random seating chart maker</h1>
+            
+            <p>Enter names (one per line):</p>
+            <textarea id="names-list" id="names" rows="1" wrap="soft" placeholder="Enter names here, one per line"></textarea><br>
+    
+            <p>
+                Columns: <input type="number" onchange="updateChartSize()" id="cols" placeholder="Number of columns" min="1"><br>
+            </p>
+            <p>
+                Rows: <input type="number" onchange="updateChartSize()" id="rows" placeholder="Number of rows" min="1"><br>
+            </p>
+    
+            <button class="btn" onclick="generateSeatingChart()">Generate Seating Chart</button>
+        </div>
+
+        <div id="seating-chart">
+            <div class="seat">Seat 1</div>
+            <div class="seat">Seat 2</div>
+            <div class="seat">Seat 3</div>
+            <div class="seat">Seat 4</div>
+            <div class="seat">Seat 5</div>
+            <div class="seat">Seat 6</div>
+            <div class="seat">Seat 7</div>
+            <div class="seat">Seat 8</div>
+            <div class="seat">Seat 9</div>
+            <div class="seat">Seat 10</div>
+            <div class="seat">Seat 11</div>
+            <div class="seat">Seat 12</div>
+        </div>
+    </body>
+</html>
