@@ -5,10 +5,10 @@ let namesList = [];
 
 function updateChartSize() {
     const cols = parseInt(document.getElementById("cols").value);
-    const rows = parseInt(document.getElementById("rows").value);
-
+    const numPeople = namesList.length;
+    const rows = numPeople > 0 ? Math.ceil(numPeople / cols) : 0;
     numCols = isNaN(cols) ? 0 : cols;
-    numRows = isNaN(rows) ? 0 : rows;
+    numRows = rows;
 
     const seatingChartDiv = document.getElementById("seating-chart");
     seatingChartDiv.style.gridTemplateColumns = `repeat(${numCols}, minmax(3rem, 1fr))`;
