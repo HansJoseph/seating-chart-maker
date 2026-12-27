@@ -58,12 +58,27 @@ function updateChart(newSeatingChart) {
 }
 
 
+// Fisher-Yates shuffle algorithm.
+function shuffleArray(array) {
+    const shuffled = [...array]; // Create a copy of the original array to avoid modifying it
+    // Iterate backwards through the array
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        // Generate a random index from 0 to i
+        const j = Math.floor(Math.random() * (i + 1));
+        // Swap elements at indices i and j
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+}
+
+
 function generateSeatingChart() {
     // Get list of names from textarea, split by new lines, and filter out empty names
     const rawNames = document.getElementById("names-list").value;
     namesList = rawNames.split("\n").filter(name => name.trim() !== "");
     // Read chart size from input fields
     updateChartSize();
-    chart = reshapeArray(namesList, numRows, numCols);
+    shuffledNames = shuffleArray(namesList);
+    chart = reshapeArray(shuffledNames, numRows, numCols);
     updateChart(chart);
 }
